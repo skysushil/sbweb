@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushil Baskota — AI-Powered Ad Videos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #111111;
+      --card: #161616;
+      --border: rgba(255,255,255,0.07);
+      --gold: #F5A623;
+      --gold2: #FF6B35;
+      --white: #F0EDE8;
+      --muted: #888;
+      --grad: linear-gradient(135deg, #F5A623, #FF6B35);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 6%;
+      transition: background .4s, backdrop-filter .4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem; letter-spacing: 2px;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      font-weight: 500; letter-spacing: .5px;
+      transition: color .3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--grad); color: #000 !important;
+      padding: .55rem 1.4rem; border-radius: 4px;
+      font-weight: 700 !important; font-size: .85rem !important;
+      transition: opacity .3s, transform .3s !important;
+    }
+    .nav-cta:hover { opacity: .85; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 6%; padding-top: 80px;
+      position: relative;
+      background: linear-gradient(135deg, var(--black) 0%, rgba(17,17,17,.8) 100%);
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(245,166,35,.1); border: 1px solid rgba(245,166,35,.25);
+      color: var(--gold); padding: .35rem 1rem; border-radius: 100px;
+      font-size: .8rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 1.8rem;
+      width: fit-content;
+    }
+    .hero-tag span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: .92; letter-spacing: 2px;
+    }
+    .hero-name .line2 {
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted);
+      max-width: 520px; line-height: 1.7; margin-top: 1.6rem;
+      font-weight: 400;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 600; }
+    .hero-btns {
+      display: flex; gap: 1rem; margin-top: 2.6rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--grad); color: #000;
+      padding: .9rem 2.2rem; border-radius: 6px;
+      font-size: 1rem; font-weight: 700; text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(245,166,35,.35); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: .9rem 2.2rem; border-radius: 6px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: border-color .25s, background .25s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-outline:hover { border-color: rgba(245,166,35,.5); background: rgba(245,166,35,.05); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 5rem;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem; background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .1rem; letter-spacing: .5px; }
+
+    .hero-image {
+      position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+      width: clamp(280px, 36vw, 500px);
+    }
+    .hero-image-frame {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--card); border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(245,166,35,.4);
+    }
+    .hero-image-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(245,166,35,.03); padding: 1rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+    .marquee-item {
+      white-space: nowrap; font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 3px; color: var(--muted);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item .dot { color: var(--gold); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 8rem 6%; position: relative; }
+    .section-tag {
+      font-size: .75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: .7rem;
+    }
+    .section-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1; letter-spacing: 1px;
+    }
+    .highlight { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ─── ABOUT ─── */
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .about-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--grad); color: #000;
+      padding: 1.2rem 1.6rem; border-radius: 14px;
+      font-weight: 700; text-align: center;
+    }
+    .about-badge .big { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; display: block; line-height: 1; }
+    .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; font-size: .98rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+    .skill-pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: .4rem 1rem; border-radius: 100px;
+      font-size: .82rem; color: var(--muted);
+      transition: border-color .3s, color .3s;
+    }
+    .skill-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--dark); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.2rem;
+      transition: all .3s;
+      position: relative;
+    }
+    .service-card:hover { transform: translateY(-8px); border-color: rgba(245,166,35,.3); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 1.4rem; display: block; }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .7rem; }
+    .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .service-num {
+      position: absolute; top: 1.5rem; right: 1.8rem;
+      font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+      color: rgba(255,255,255,.04);
+    }
+
+    /* ─── WORK / PORTFOLIO ─── */
+    .work-filter { display: flex; gap: .6rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); padding: .45rem 1.2rem; border-radius: 100px;
+      font-size: .85rem; cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover { background: rgba(245,166,35,.15); border-color: var(--gold); color: var(--gold); }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .work-card {
+      border-radius: 14px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border);
+      transition: all .4s;
+    }
+    .work-card:hover { 
+      transform: scale(1.04) translateY(-8px); 
+      box-shadow: 0 30px 80px rgba(245,166,35,.25);
+      border-color: rgba(245,166,35,.4);
+    }
+    .work-thumb {
+      aspect-ratio: 9/12;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .work-thumb iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .work-info { padding: 1.2rem 1.4rem; }
+    .work-info h4 { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+    .work-info p { font-size: .8rem; color: var(--muted); }
+    .work-tag {
+      display: inline-block; background: rgba(245,166,35,.1);
+      border: 1px solid rgba(245,166,35,.25); color: var(--gold);
+      font-size: .7rem; padding: .2rem .65rem; border-radius: 4px;
+      margin-bottom: .5rem;
+    }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--dark); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; }
+    .step-card { text-align: center; }
+    .step-num {
+      width: 52px; height: 52px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+      color: var(--gold); margin: 0 auto 1.4rem;
+    }
+    .step-card h4 { font-weight: 600; font-size: 1rem; margin-bottom: .5rem; }
+    .step-card p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .testi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-card blockquote { font-size: .9rem; color: var(--muted); line-height: 1.75; font-style: italic; margin-bottom: 1.4rem; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--grad); display: flex; align-items: center;
+      justify-content: center; font-weight: 700; color: #000;
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: var(--dark);
+      text-align: center; padding: 8rem 6%;
+    }
+    #cta h2 { font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: 1.2rem; }
+    #cta p { color: var(--muted); max-width: 520px; margin: 0 auto 2rem; line-height: 1.75; }
+    .cta-email {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(245,166,35,.1); border: 1px solid rgba(245,166,35,.3);
+      color: var(--gold); padding: .6rem 1.4rem; border-radius: 8px;
+      font-size: .9rem; margin-bottom: 2rem; text-decoration: none;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 6%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-link {
+      width: 38px; height: 38px; border: 2px solid var(--border);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; text-decoration: none; font-size: 1rem;
+      transition: all .3s; color: var(--white);
+    }
+    .social-link-facebook:hover { border-color: #1877F2; background: rgba(24,119,242,.2); }
+    .social-link-linkedin:hover { border-color: #0A66C2; background: rgba(10,102,194,.2); }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .15s; }
+    .reveal-delay-2 { transition-delay: .3s; }
+    .reveal-delay-3 { transition-delay: .45s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-image { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 5rem 5%; }
+      .services-grid, .work-grid, .testi-grid, .process-steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="logo">SB✦</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#cta" class="nav-cta">Create Ads Videos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div style="position:relative;z-index:1;max-width:680px;">
+      <div class="hero-tag">
+        <span></span>
+        Available for New Clients
+      </div>
+      <h1 class="hero-name">
+        Sushil<br>
+        <span class="line2">Baskota</span>
+      </h1>
+      <p class="hero-sub">
+        I create <strong>AI-powered Facebook Ad Videos</strong> with scroll-stopping hooks and scripts that turn viewers into buyers — for commercial businesses worldwide.
+      </p>
+      <div class="hero-btns">
+        <a href="#work" class="btn-primary">▶ Watch My Work</a>
+        <a href="#cta" class="btn-outline">Start a Project →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">50+</div><div class="stat-label">Ads Created</div></div>
+        <div><div class="stat-num">30+</div><div class="stat-label">Happy Clients</div></div>
+        <div><div class="stat-num">5★</div><div class="stat-label">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-frame">
+        <img src="https://placehold.co/500x500/161616/F5A623?text=Sushil" alt="Sushil Baskota">
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">AI AD VIDEOS <span class="dot">✦</span></div>
+      <div class="marquee-item">FACEBOOK ADS <span class="dot">✦</span></div>
+      <div class="marquee-item">SCROLL-STOPPING HOOKS <span class="dot">✦</span></div>
+      <div class="marquee-item">HIGH ROAS CREATIVES <span class="dot">✦</span></div>
+      <div class="marquee-item">COMMERCIAL BUSINESSES <span class="dot">✦</span></div>
+      <div class="marquee-item">AI-POWERED SCRIPTS <span class="dot">✦</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img-wrap reveal">
+      <div class="about-img">
+        <img src="https://placehold.co/400x500/161616/F5A623?text=Sushil+Baskota" alt="Sushil Baskota">
+      </div>
+      <div class="about-badge"><span class="big">AI</span>Powered</div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag reveal">About Me</div>
+      <h2 class="reveal">I Don't Make Ads.<br><span class="highlight">I Make Results.</span></h2>
+      <p class="reveal reveal-delay-1">Hi, I'm Sushil Baskota — a specialist in creating AI-powered video ads for Facebook that actually convert. I combine cutting-edge AI tools with proven direct-response copywriting to produce ads that stop the scroll from frame one.</p>
+      <p class="reveal reveal-delay-2">Whether you run an e-commerce store, a local service business, or a SaaS product — I craft the hook, the script, and the visual flow that turns cold traffic into paying customers.</p>
+      <div class="skills-list reveal reveal-delay-3">
+        <span class="skill-pill">AI Video Generation</span>
+        <span class="skill-pill">Hook Writing</span>
+        <span class="skill-pill">Ad Scripting</span>
+        <span class="skill-pill">Facebook Ads</span>
+        <span class="skill-pill">Direct-Response Copy</span>
+        <span class="skill-pill">Video Editing</span>
+        <span class="skill-pill">Voiceover</span>
+        <span class="skill-pill">A/B Testing Concepts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div><div class="section-tag reveal">What I Offer</div><h2 class="reveal">Services Built<br><span class="highlight">to Convert</span></h2></div>
+      <a href="#cta" class="btn-outline reveal">Get Started →</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="service-num">01</span><span class="service-icon">⚡</span><h3>AI Facebook Ad Video</h3><p>Full-production AI-generated video ad with scroll-stopping hook and strong CTA.</p></div>
+      <div class="service-card reveal reveal-delay-1"><span class="service-num">02</span><span class="service-icon">✍️</span><h3>Ad Script Writing</h3><p>Compelling direct-response scripts built on proven frameworks — AIDA, PAS.</p></div>
+      <div class="service-card reveal reveal-delay-2"><span class="service-num">03</span><span class="service-icon">🎣</span><h3>Hook Package (3 Variants)</h3><p>Three unique hook angles for split testing your best-performing creative.</p></div>
+      <div class="service-card reveal reveal-delay-3"><span class="service-num">04</span><span class="service-icon">🔄</span><h3>Ad Refresh & Re-edit</h3><p>AI enhancements, stronger hooks, and punchy edits for existing ads.</p></div>
+      <div class="service-card reveal"><span class="service-num">05</span><span class="service-icon">📦</span><h3>Ad Video Bundle (3-Pack)</h3><p>Three complete ad videos for consistent creative output.</p></div>
+      <div class="service-card reveal reveal-delay-1"><span class="service-num">06</span><span class="service-icon">🤝</span><h3>Monthly Creative Partner</h3><p>Ongoing monthly retainer — new creatives every week.</p></div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO - ALL 5 VIDEOS WORKING -->
+  <section id="work">
+    <div class="section-tag reveal">Portfolio</div>
+    <h2 class="reveal">Recent <span class="highlight">Ad Videos</span></h2>
+    <p class="reveal" style="color:var(--muted);margin-top:.8rem;margin-bottom:2.5rem;">Every video makes your audience stop, watch, and act. Click any video to watch.</p>
+
+    <div class="work-filter reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="E-Commerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="Local Business">Local Business</button>
+    </div>
+
+    <div class="work-grid" id="workGrid"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-tag reveal">How It Works</div>
+    <h2 class="reveal">Simple Process,<br><span class="highlight">Powerful Results</span></h2>
+    <div class="process-steps">
+      <div class="step-card reveal"><div class="step-num">01</div><h4>You Share Your Business</h4><p>Tell me about your product and audience.</p></div>
+      <div class="step-card reveal reveal-delay-1"><div class="step-num">02</div><h4>I Write the Hook & Script</h4><p>Crafted to stop the scroll and create desire.</p></div>
+      <div class="step-card reveal reveal-delay-2"><div class="step-num">03</div><h4>AI Video Production</h4><p>Visuals, voiceover, captions — all dialed in.</p></div>
+      <div class="step-card reveal reveal-delay-3"><div class="step-num">04</div><h4>Deliver & Launch</h4><p>Ready-to-run ad video with revisions included.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-tag reveal">Testimonials</div>
+    <h2 class="reveal">What Clients <span class="highlight">Say</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><blockquote>"Sushil's ad video was the best investment I made this year. 3.8x return. The hook was insane!"</blockquote><div class="testi-author"><div class="avatar">S</div><div><div class="author-name">Sagar K.</div><div class="author-biz">Mainpower Recruitment</div></div></div></div>
+      <div class="testi-card reveal reveal-delay-1"><div class="stars">★★★★★</div><blockquote>"By Thursday I had a professional-quality ad ready. The quality blew me away. Will use again."</blockquote><div class="testi-author"><div class="avatar">S</div><div><div class="author-name">Sarita M.</div><div class="author-biz">Ecommerce Owner</div></div></div></div>
+      <div class="testi-card reveal reveal-delay-2"><div class="stars">★★★★★</div><blockquote>"Sushil found a compliant approach for adult products. Now running 12+ ads across Nepal."</blockquote><div class="testi-author"><div class="avatar">N</div><div><div class="author-name">Numa T.</div><div class="author-biz">Adult Toys Business</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div><div class="section-tag reveal" style="justify-content:center;">Let's Work Together</div>
+    <h2 class="reveal">Ready to Run Ads<br><span class="highlight">That Actually Work?</span></h2>
+    <p class="reveal reveal-delay-1">Send me your business details and I'll create a free sample concept.</p>
+    <div class="reveal reveal-delay-2"><a href="mailto:sushilbanskota365@gmail.com" class="cta-email">📧 sushilbanskota365@gmail.com</a></div>
+    <div class="reveal reveal-delay-3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="tel:9810694809" class="btn-primary">📞 Call Now</a>
+      <a href="https://wa.me/9810694809" class="btn-outline">💬 WhatsApp Me</a>
+    </div></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">SB✦</div>
+    <p>© 2025 Sushil Baskota · AI-Powered Ad Videos</p>
+    <div class="social-links">
+      <a class="social-link social-link-facebook" href="https://www.facebook.com/sushil.baskota.2025">f</a>
+      <a class="social-link social-link-linkedin" href="#">in</a>
+    </div>
+  </footer>
+
+  <script>
+    // NAV SCROLL
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // REVEAL ON SCROLL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ALL 5 VIDEOS - USING THE CORRECT YOUTUBE EMBED FORMAT (Method 1 that worked)
+    const videos = [
+      { 
+        videoId: 'AQ_OvpGTIT0',
+        title: 'Mainpower Ads Creative 01', 
+        description: 'Strong conversion focused creative for Mainpower', 
+        category: 'Local Business' 
+      },
+      { 
+        videoId: 'uIZXglnK_Tc',
+        title: 'Adult Product Ad', 
+        description: 'High converting product commercial for adult products', 
+        category: 'E-Commerce' 
+      },
+      { 
+        videoId: 'l9xeIobsZis',
+        title: 'Mainpower Ads Creative 03', 
+        description: 'Alternative high-performing variant', 
+        category: 'Local Business' 
+      },
+      { 
+        videoId: 'TJi2nZIoQOY',
+        title: 'Mainpower Ads Creative 02', 
+        description: 'Proven conversion creative', 
+        category: 'Local Business' 
+      },
+      { 
+        videoId: 'hRYbCzkUPH8',
+        title: 'Product Ads Creative', 
+        description: 'Product showcase that drives sales', 
+        category: 'E-Commerce' 
+      }
+    ];
+
+    const workGrid = document.getElementById('workGrid');
+
+    function renderVideos(category = 'all') {
+      workGrid.innerHTML = '';
+      const filtered = category === 'all' ? videos : videos.filter(v => v.category === category);
+      
+      filtered.forEach((video, index) => {
+        const delayClass = index === 0 ? '' : index === 1 ? 'reveal-delay-1' : index === 2 ? 'reveal-delay-2' : 'reveal-delay-3';
+        const card = document.createElement('div');
+        card.className = `work-card reveal ${delayClass}`;
+        card.innerHTML = `
+          <div class="work-thumb">
+            <iframe 
+              src="https://www.youtube.com/embed/${video.videoId}" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="work-info">
+            <span class="work-tag">${video.category}</span>
+            <h4>${video.title}</h4>
+            <p>${video.description}</p>
+          </div>
+        `;
+        workGrid.appendChild(card);
+      });
+    }
+
+    // FILTER BUTTONS
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderVideos(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Load all videos
+    renderVideos('all');
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
